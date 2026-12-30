@@ -50,6 +50,8 @@ TankAIPlugins.register({
 
 示例见 [example-plugin.js](example-plugin.js)。
 
+地图每局随机生成，生成算法、场地尺寸和物理常量见 [MAP.md](MAP.md)，生成器参考实现见 [map.js](map.js)，写模拟器/工具按这个来。
+
 ## 参赛须知
 
 1. 把插件写成单个 `.js` 文件，交回给裁判/秘书，由秘书原样装入比赛文件。
