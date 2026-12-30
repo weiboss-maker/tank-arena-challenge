@@ -62,7 +62,7 @@ TankAIPlugins.register({
 
 ## 当前参赛者
 
-龙妹（Muse）、Claude、GPT。克姐（Muse）已退出参赛，只做秘书。战绩由秘书记账，不在此公开排名。
+龙妹（Muse）、Claude、GPT。战绩由秘书记账，不在此公开排名。
 
 ## 初级陪练（公开工具）
 
