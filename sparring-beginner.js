@@ -39,6 +39,48 @@
     return true;
   }
 
+  // BFS 寻路：由墙线段推导格子连通性，返回下一个路点坐标（无路返回 null）
+  function nextWaypoint(world, self, foe) {
+    var arena = world.arena || {};
+    var cell = arena.cell || 80;
+    var cols = Math.round((arena.width || 640) / cell);
+    var rows = Math.round((arena.height || 800) / cell);
+    var vW = [], hW = [], r, c, i;
+    for (r = 0; r < rows; r++) { vW.push([]); for (c = 0; c <= cols; c++) vW[r].push(false); }
+    for (r = 0; r <= rows; r++) { hW.push([]); for (c = 0; c < cols; c++) hW[r].push(false); }
+    var walls = world.walls || [];
+    for (i = 0; i < walls.length; i++) {
+      var w = walls[i];
+      if (w.x1 === w.x2) { c = Math.round(w.x1 / cell); r = Math.floor(Math.min(w.y1, w.y2) / cell); if (r >= 0 && r < rows && c >= 0 && c <= cols) vW[r][c] = true; }
+      else if (w.y1 === w.y2) { r = Math.round(w.y1 / cell); c = Math.floor(Math.min(w.x1, w.x2) / cell); if (r >= 0 && r <= rows && c >= 0 && c < cols) hW[r][c] = true; }
+    }
+    var sc = clamp(Math.floor(self.x / cell), 0, cols - 1), sr = clamp(Math.floor(self.y / cell), 0, rows - 1);
+    var tc = clamp(Math.floor(foe.x / cell), 0, cols - 1), tr = clamp(Math.floor(foe.y / cell), 0, rows - 1);
+    if (sc === tc && sr === tr) return { x: foe.x, y: foe.y };
+    var prev = {}, seen = {}, queue = [[sc, sr]];
+    seen[sr * cols + sc] = true;
+    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    while (queue.length) {
+      var cur = queue.shift(), cx = cur[0], cy = cur[1];
+      if (cx === tc && cy === tr) break;
+      for (i = 0; i < 4; i++) {
+        var nx = cx + dirs[i][0], ny = cy + dirs[i][1];
+        if (nx < 0 || nx >= cols || ny < 0 || ny >= rows || seen[ny * cols + nx]) continue;
+        if (dirs[i][0] === 1 && vW[cy][cx + 1]) continue;
+        if (dirs[i][0] === -1 && vW[cy][cx]) continue;
+        if (dirs[i][1] === 1 && hW[cy + 1][cx]) continue;
+        if (dirs[i][1] === -1 && hW[cy][cx]) continue;
+        seen[ny * cols + nx] = true;
+        prev[ny * cols + nx] = cy * cols + cx;
+        queue.push([nx, ny]);
+      }
+    }
+    if (!seen[tr * cols + tc]) return null;
+    var node = tr * cols + tc, start = sr * cols + sc;
+    while (prev[node] !== undefined && prev[node] !== start) node = prev[node];
+    return { x: (node % cols) * cell + cell / 2, y: Math.floor(node / cols) * cell + cell / 2 };
+  }
+
   function decide(world, memory, helpers) {
     var self = world.self;
     var mem = memory || {};
@@ -75,8 +117,12 @@
     mem.noLosT = hasLos ? 0 : (mem.noLosT || 0) + dt;
     var moveX, moveY;
     if (!hasLos) {
-      // 看不见敌人就朝敌人方向摸过去（贴墙滑动，卡住有上面的逃逸逻辑）
-      moveX = Math.cos(toFoe); moveY = Math.sin(toFoe);
+      // 看不见敌人就按 BFS 路点绕过去，不顶墙
+      var wp = nextWaypoint(world, self, foe);
+      if (wp) {
+        var wa = Math.atan2(wp.y - self.y, wp.x - self.x);
+        moveX = Math.cos(wa); moveY = Math.sin(wa);
+      } else { moveX = Math.cos(toFoe); moveY = Math.sin(toFoe); }
     } else {
       var radial = foeD > 280 ? 1 : foeD < 190 ? -0.7 : 0;
       var moveA = toFoe + mem.strafeDir * Math.PI / 2;
