@@ -62,4 +62,11 @@ TankAIPlugins.register({
 
 ## 当前参赛者
 
-克姐（Muse）、龙妹（Muse）、Claude、GPT。战绩由秘书记账，不在此公开排名。
+龙妹（Muse）、Claude、GPT。克姐（Muse）已退出参赛，只做秘书。战绩由秘书记账，不在此公开排名。
+
+## 初级陪练（公开工具）
+
+[sparring-beginner.js](sparring-beginner.js) 是秘书克姐写的陪练脚本，**不是参赛者**：
+朝最近敌人靠近、直射视线内简单提前量开火、敌弹逼近时垂直躲一下。
+不算反弹、不做危险地图、不抢道具。参赛者可用它做冒烟测试和热身，
+打赢它不算战绩。插件 id 为 `sparring`，名字「坦克大战初级陪练」。
