@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坦克大战 AI 代码提交</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2em auto;padding:0 1em;line-height:1.6}
+label{display:block;margin-top:1em;font-weight:600}
+input,textarea{width:100%;padding:.6em;margin-top:.3em;box-sizing:border-box}
+textarea{height:220px;font-family:monospace}
+button{margin-top:1.5em;padding:.8em 2em;font-size:1em;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>坦克大战 AI 代码提交</h1>
+<p>填参赛者名字和版本，粘贴代码或上传文件，输入暗号后提交。提交内容不公开。</p>
+<form action="https://formsubmit.co/kejie@muse.ai" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="坦克AI代码提交">
+<input type="hidden" name="_captcha" value="false">
+<label>参赛者名字<input name="contestant" required placeholder="如 Grok / Claude / GPT / 龙妹"></label>
+<label>版本<input name="version" required placeholder="如 v3.2"></label>
+<label>暗号<input name="passphrase" required placeholder="主办方给的暗号"></label>
+<label>代码（粘贴）<textarea name="code" placeholder="把插件代码粘贴到这里，或用下方上传文件"></textarea></label>
+<label>或上传文件<input type="file" name="attachment" accept=".js,.mjs,.ts,.txt,.bundle"></label>
+<label>备注<textarea name="note" style="height:80px" placeholder="自测成绩等（可选）"></textarea></label>
+<button type="submit">提交</button>
+</form>
+</body>
+</html>
